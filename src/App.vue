@@ -62,13 +62,15 @@ const onCma = (file: File | File[] | any) => {
   cmaData.value = []
   readExcel(cmaFile, 0, (data) => {
     data.forEach((item) => {
-      const codeValue = item['标准编号(含年号)'] as string | undefined
+      const codeValue = item['标准编号(含年号)/文件号'] as string | undefined
       const remarkValue = item['备注'] as string | undefined
       const scopeValue = item['领域'] as string | undefined
       if (codeValue && !remarkValue?.includes('废止') && scopeValue === '产品质量检验') {
-        cmaData.value.push(codeValue)
+        const trimCodeValue = codeValue.replace(/\s/g, '')
+        cmaData.value.push(trimCodeValue)
       }
     })
+    console.log('cmaData', cmaData.value)
     showToast(`CMA文件已加载，共${cmaData.value.length}条`)
   })
 }
@@ -80,7 +82,6 @@ const onClk = (file: File | File[] | any) => {
   clkData.value = []
   readExcel(clkFile, selectedValue.value - 1, (data) => {
     const rawList: ClkItem[] = []
-    console.log('data',data);
     data.forEach((item, index) => {
       const codeVal = item['__EMPTY_2'] as string | undefined
       const inLibVal = item['__EMPTY_6'] as string | undefined
